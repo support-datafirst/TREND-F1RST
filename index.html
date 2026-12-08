@@ -116,16 +116,14 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
 .ny #ny { display: block; position: absolute; top: 0; left: 50%; height: 5vh; line-height: 5vh; font-variant-numeric: tabular-nums; -webkit-font-feature-settings: 'tnum'; font-feature-settings: 'tnum'; -webkit-transform: translateX(-50%); transform: translateX(-50%); font-size: 2.2vh; font-weight: 700; letter-spacing: .35em; color: #d5dee9; white-space: nowrap; }
 .ny #ny:before, .ny #ny:after { content: ''; display: inline-block; width: .8vh; height: .8vh; margin: 0 1.2vw; vertical-align: .3vh; background: #d9efff; box-shadow: 0 0 1vh #7cc8ff; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .ny #ny, .ny #brand { color: transparent; background-image: linear-gradient(100deg, #8fa1b8 20%, #ffffff 40%, #7cc8ff 50%, #ffffff 60%, #8fa1b8 80%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-animation: shimmer 7s linear infinite; animation: shimmer 7s linear infinite; }
+  .ny #ny, .ny #brand { color: transparent; background-image: linear-gradient(100deg, #8fa1b8, #ffffff 35%, #7cc8ff 50%, #ffffff 65%, #8fa1b8); -webkit-background-clip: text; background-clip: text; } /* static: a moving sheen repaints the text every frame, too much for the TV */
 }
-@-webkit-keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
-@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
-/* Silver stars twinkling in the gaps and behind the header: two star fields out of step. */
-.ny #stars { display: block; position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+/* Silver stars twinkling behind the header only: full-screen animated layers made card fades stutter on the TV. */
+.ny #stars { display: block; position: absolute; top: 0; left: 0; right: 0; height: 5vh; overflow: hidden; pointer-events: none; }
 .ny #stars:before, .ny #stars:after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   background-image: radial-gradient(circle at 18% 22%, #fff 0, #fff .1vh, rgba(255, 255, 255, 0) .25vh), radial-gradient(circle at 63% 71%, #cfe9ff 0, #cfe9ff .12vh, rgba(207, 233, 255, 0) .3vh), radial-gradient(circle at 82% 14%, #fff 0, #fff .08vh, rgba(255, 255, 255, 0) .2vh);
-  background-size: 23vw 19vh; -webkit-animation: twinkle 4s ease-in-out infinite alternate; animation: twinkle 4s ease-in-out infinite alternate; }
-.ny #stars:after { background-size: 31vw 27vh; background-position: 11vw 7vh; -webkit-animation-duration: 6.5s; animation-duration: 6.5s; -webkit-animation-delay: -2s; animation-delay: -2s; }
+  background-size: 17vw 5vh; -webkit-animation: twinkle 4s ease-in-out infinite alternate; animation: twinkle 4s ease-in-out infinite alternate; }
+.ny #stars:after { background-size: 23vw 5vh; background-position: 8vw 0; -webkit-animation-duration: 6.5s; animation-duration: 6.5s; -webkit-animation-delay: -2s; animation-delay: -2s; }
 @-webkit-keyframes twinkle { from { opacity: .2; } to { opacity: 1; } }
 @keyframes twinkle { from { opacity: .2; } to { opacity: 1; } }
 .ny .box, .ny .card, .ny .bigc { background-color: #131b2a; }

@@ -109,10 +109,41 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 .br b { width: 2em; -webkit-flex-shrink: 0; flex-shrink: 0; font-size: 2.6vh; text-align: center; }
 .br img { width: 9vh; height: 5.1vh; -webkit-flex-shrink: 0; flex-shrink: 0; margin-right: .8vw; border-radius: .4vh; object-fit: cover; }
 .bt { -webkit-flex: 1; flex: 1; min-width: 0; font-size: 2.2vh; font-weight: 700; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* ── New Year theme: silver, gray, sky blue. body.ny is set by the script from 1 Dec to 15 Jan (?ny=1 / ?ny=0 forces it). ── */
+#ny, #stars { display: none; }
+body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gradient(ellipse at 50% -25%, rgba(124, 200, 255, .18), rgba(10, 15, 26, 0) 60%), linear-gradient(#111a2a, #080c15); }
+.ny #bar { position: relative; color: #8d9bb1; box-shadow: 0 1px 0 rgba(190, 205, 225, .12); } /* positioned: stays above the stars */
+.ny #ny { display: block; position: absolute; top: 0; left: 50%; height: 5vh; line-height: 5vh; -webkit-transform: translateX(-50%); transform: translateX(-50%); font-size: 2.2vh; font-weight: 700; letter-spacing: .35em; color: #d5dee9; white-space: nowrap; }
+.ny #ny:before, .ny #ny:after { content: ''; display: inline-block; width: .8vh; height: .8vh; margin: 0 1.2vw; vertical-align: .3vh; background: #d9efff; box-shadow: 0 0 1vh #7cc8ff; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ny #ny, .ny #brand { color: transparent; background-image: linear-gradient(100deg, #8fa1b8 20%, #ffffff 40%, #7cc8ff 50%, #ffffff 60%, #8fa1b8 80%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-animation: shimmer 7s linear infinite; animation: shimmer 7s linear infinite; }
+}
+@-webkit-keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* Silver stars twinkling in the gaps and behind the header: two star fields out of step. */
+.ny #stars { display: block; position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+.ny #stars:before, .ny #stars:after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(circle at 18% 22%, #fff 0, #fff .1vh, rgba(255, 255, 255, 0) .25vh), radial-gradient(circle at 63% 71%, #cfe9ff 0, #cfe9ff .12vh, rgba(207, 233, 255, 0) .3vh), radial-gradient(circle at 82% 14%, #fff 0, #fff .08vh, rgba(255, 255, 255, 0) .2vh);
+  background-size: 23vw 19vh; -webkit-animation: twinkle 4s ease-in-out infinite alternate; animation: twinkle 4s ease-in-out infinite alternate; }
+.ny #stars:after { background-size: 31vw 27vh; background-position: 11vw 7vh; -webkit-animation-duration: 6.5s; animation-duration: 6.5s; -webkit-animation-delay: -2s; animation-delay: -2s; }
+@-webkit-keyframes twinkle { from { opacity: .2; } to { opacity: 1; } }
+@keyframes twinkle { from { opacity: .2; } to { opacity: 1; } }
+.ny .box, .ny .card, .ny .bigc { background-color: #131b2a; }
+.ny .box { box-shadow: inset 0 0 0 1px rgba(190, 205, 225, .10); }
+.ny .card { border: 1px solid rgba(190, 205, 225, .10); border-top-width: .5vh; } /* the platform color on top is set inline and stays */
+.ny .bigc { box-shadow: inset 0 .6vh #263247, inset 0 0 0 1px rgba(190, 205, 225, .10); }
+.ny .wx .k, .ny .room .k, .ny .bk, .ny .rp, .ny .bar em, .ny .empty { color: #8d9bb1; }
+.ny .sub, .ny .wx .s, .ny .hmw .hm { color: #b6c2d2; }
+.ny .wx, .ny .room, .ny .bcol + .bcol { border-left-color: rgba(190, 205, 225, .10); }
+.ny .br { border-top-color: rgba(190, 205, 225, .08); }
+.ny #dots i { background: #3b4860; }
+.ny #dots i.on { background: #facc15; }
+.ny #spin { border-color: #2c3a52; border-top-color: #7cc8ff; }
 </style>
 </head>
 <body>
-<div id="bar"><span><b id="brand" title="ดึงข้อมูลใหม่">TREND F<span class="one">1</span>RST</b> &nbsp;<span id="now" title="แสดงการ์ด Top">เทรนด์ตอนนี้</span></span><span><i id="spin"></i><span id="updated"></span> &nbsp; <b id="clock"></b></span></div>
+<div id="stars"></div>
+<div id="bar"><span><b id="brand" title="ดึงข้อมูลใหม่">TREND F<span class="one">1</span>RST</b> &nbsp;<span id="now" title="แสดงการ์ด Top">เทรนด์ตอนนี้</span></span><span id="ny"></span><span><i id="spin"></i><span id="updated"></span> &nbsp; <b id="clock"></b></span></div>
 <div id="side">
   <div id="yt" class="slot"><div class="box" id="ytBox"></div></div>
   <div id="wx" class="slot"><div class="box" id="wxBox">
@@ -133,6 +164,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
   var q = {};
   location.search.replace(/[?&](\w+)=(\d+)/g, function (_, k, v) { q[k] = +v; });
   var ROWS = q.rows || 5, COLS = q.cols || 3, SWAP_MS = (q.speed || 5) * 1000;
+
+  // New Year theme from 1 Dec to 15 Jan. The page reloads every 6 h, so the theme comes and goes by itself.
+  var today = new Date(), month = today.getMonth();
+  if ('ny' in q ? q.ny : month === 11 || (month === 0 && today.getDate() <= 15)) {
+    document.body.className = 'ny';
+    document.getElementById('ny').textContent = 'HAPPY NEW YEAR ' + (today.getFullYear() + (month === 11 ? 1 : 0));
+  }
   var PLATFORMS = {
     google: ['Google', '#5b9bff'], x: ['X', '#f5f5f5'], youtube: ['YouTube', '#ff4040'], ytnews: ['YouTube ข่าว', '#ff4040'],
     pantip: ['Pantip', '#a78bfa'],

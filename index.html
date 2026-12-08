@@ -113,7 +113,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #ny, #stars { display: none; }
 body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gradient(ellipse at 50% -25%, rgba(124, 200, 255, .18), rgba(10, 15, 26, 0) 60%), linear-gradient(#111a2a, #080c15); }
 .ny #bar { position: relative; color: #8d9bb1; box-shadow: 0 1px 0 rgba(190, 205, 225, .12); } /* positioned: stays above the stars */
-.ny #ny { display: block; position: absolute; top: 0; left: 50%; height: 5vh; line-height: 5vh; -webkit-transform: translateX(-50%); transform: translateX(-50%); font-size: 2.2vh; font-weight: 700; letter-spacing: .35em; color: #d5dee9; white-space: nowrap; }
+.ny #ny { display: block; position: absolute; top: 0; left: 50%; height: 5vh; line-height: 5vh; font-variant-numeric: tabular-nums; -webkit-font-feature-settings: 'tnum'; font-feature-settings: 'tnum'; -webkit-transform: translateX(-50%); transform: translateX(-50%); font-size: 2.2vh; font-weight: 700; letter-spacing: .35em; color: #d5dee9; white-space: nowrap; }
 .ny #ny:before, .ny #ny:after { content: ''; display: inline-block; width: .8vh; height: .8vh; margin: 0 1.2vw; vertical-align: .3vh; background: #d9efff; box-shadow: 0 0 1vh #7cc8ff; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .ny #ny, .ny #brand { color: transparent; background-image: linear-gradient(100deg, #8fa1b8 20%, #ffffff 40%, #7cc8ff 50%, #ffffff 60%, #8fa1b8 80%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-animation: shimmer 7s linear infinite; animation: shimmer 7s linear infinite; }
@@ -166,10 +166,19 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
   var ROWS = q.rows || 5, COLS = q.cols || 3, SWAP_MS = (q.speed || 5) * 1000;
 
   // New Year theme from 1 Dec to 15 Jan. The page reloads every 6 h, so the theme comes and goes by itself.
+  // Header centre: a countdown to 1 January through December, then HAPPY NEW YEAR (switches at midnight by itself).
+  function nyText() {
+    var now = new Date(), y = now.getFullYear();
+    if (now.getMonth() !== 11) return 'HAPPY NEW YEAR ' + y;
+    var left = Math.floor((new Date(y + 1, 0, 1) - now) / 1000), days = Math.floor(left / 86400);
+    return 'COUNTDOWN TO ' + (y + 1) + ' · ' + (days ? days + (days > 1 ? ' DAYS ' : ' DAY ') : '') +
+      pad(Math.floor(left / 3600) % 24) + ':' + pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60);
+  }
   var today = new Date(), month = today.getMonth();
   if ('ny' in q ? q.ny : month === 11 || (month === 0 && today.getDate() <= 15)) {
     document.body.className = 'ny';
-    document.getElementById('ny').textContent = 'HAPPY NEW YEAR ' + (today.getFullYear() + (month === 11 ? 1 : 0));
+    document.getElementById('ny').textContent = nyText();
+    setInterval(function () { document.getElementById('ny').textContent = nyText(); }, 1000);
   }
   var PLATFORMS = {
     google: ['Google', '#5b9bff'], x: ['X', '#f5f5f5'], youtube: ['YouTube', '#ff4040'], ytnews: ['YouTube ข่าว', '#ff4040'],

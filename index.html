@@ -26,10 +26,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #side { position: absolute; top: 5vh; left: 0; bottom: 0; width: 40%; padding: 0 0 .8vw .8vw; }
 .slot { padding: .4vw; }
 .box { position: relative; height: 100%; overflow: hidden; border-radius: .6vw; background: #131722; }
-#yt, #sl { height: 40%; }
-#wx { height: 20%; }
+#yt { height: 40%; }
+#wx { height: 60%; }
 /* 16:9 player as wide as the box and centred, so the video covers it (top/bottom trimmed) instead of showing side bars. */
 #ytBox .fill { position: absolute; left: 0; right: 0; top: 50%; padding-top: 56.25%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+#ytBox { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
 #ytBox iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 /* Urgent notice image (notice/ folder) shown instead of the video, whole image visible. */
 .notice { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #0b0e14; background-position: center; background-repeat: no-repeat; background-size: contain; }
@@ -40,31 +41,31 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 @-webkit-keyframes burn { 0% { opacity: .5; } 35% { opacity: 1; } 60% { opacity: .7; } 100% { opacity: .95; } }
 @keyframes burn { 0% { opacity: .5; } 35% { opacity: 1; } 60% { opacity: .7; } 100% { opacity: .95; } }
 .empty { position: absolute; top: 0; left: 0; right: 0; bottom: 0; padding: 2vh; color: #7d8596; font-size: 2vh; text-align: center; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+/* Slides take over the top box between stretches of video: a layer over the video, which keeps playing underneath. */
+#slLayer { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0b0e14; opacity: 0; -webkit-transition: opacity .8s; transition: opacity .8s; }
+#slLayer.on { opacity: 1; }
 #slide { position: absolute; top: 0; left: 0; right: 2.4vw; bottom: 0; background-position: left center; background-repeat: no-repeat; background-size: contain; -webkit-transition: opacity .8s; transition: opacity .8s; }
 #slide.out { opacity: 0; }
 /* Slide-position dots in the strip a 16:9 image leaves free on the right of the box. */
 #dots { position: absolute; top: 0; right: 0; bottom: 0; width: 2.4vw; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; }
 #dots i { width: 1vh; height: 1vh; margin: .5vh 0; border-radius: 50%; background: #3a4150; -webkit-transition: background .4s; transition: background .4s; }
 #dots i.on { background: #facc15; }
-/* The weather row rotates: outdoor page, then office rooms (2 per outdoor page), fading like the cards. */
-#wx .box { -webkit-transition: opacity .6s; transition: opacity .6s; }
-#wx .box.out { opacity: 0; }
-.page { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: -webkit-flex; display: flex; }
-/* Office page: two rooms side by side, name on top, PM2.5 / temp / humidity in a row below. */
-.room { -webkit-flex: 1; flex: 1; min-width: 0; padding: 1.4vh 1.1vw; border-left: 1px solid #222838; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
-.room:first-child { border-left: 0; }
-.rn { font-size: 2vh; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rp { font-size: 1.4vh; line-height: 1.4; color: #7d8596; }
-.rm { margin-top: auto; display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; }
-.rm > div { -webkit-flex: 1; flex: 1; min-width: 0; }
-.rh { display: -webkit-flex; display: flex; }
-.rt { -webkit-flex: 1; flex: 1; min-width: 0; }
-/* Humidity is secondary: small, top right. PM2.5 and temperature carry the page. */
-.hmw { margin-left: .6vw; text-align: right; }
-.hmw .hm { font-size: 2vh; line-height: 1.3; font-weight: 700; color: #aab1bf; }
-.room .k { font-size: 1.3vh; line-height: 1.4; font-weight: 700; color: #7d8596; }
-.rm .v { font-size: 3.8vh; line-height: 1.2; font-weight: 700; white-space: nowrap; }
-.rm small { margin-left: .3vw; font-size: 1.3vh; }
+/* Weather panel, 3 rows tall: the outdoor strip on top, then every office room in one table (no rotation). */
+#wxBox { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+#wxOut { height: 34%; -webkit-flex-shrink: 0; flex-shrink: 0; border-bottom: 1px solid #222838; display: -webkit-flex; display: flex; }
+#rooms { -webkit-flex: 1; flex: 1; min-height: 0; padding: .6vh 1vw 1vh; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.rr { -webkit-flex: 1 1 0; flex: 1 1 0; min-height: 0; border-top: 1px solid #222838; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.rr.head { -webkit-flex: 0 0 auto; flex: 0 0 auto; padding-bottom: .4vh; border-top: 0; font-size: 1.4vh; font-weight: 700; color: #7d8596; }
+.c1 { -webkit-flex: 1.7; flex: 1.7; min-width: 0; }
+.c2 { -webkit-flex: 1.3; flex: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c3 { -webkit-flex: 1; flex: 1; }
+.c4 { -webkit-flex: .7; flex: .7; text-align: right; }
+.rname { font-size: 2vh; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rplace { font-size: 1.35vh; line-height: 1.35; color: #7d8596; }
+/* PM2.5 and temperature carry the table; humidity is secondary. */
+.rpm, .rtemp { font-size: 3vh; font-weight: 700; line-height: 1.2; }
+.rband { margin-left: .4vw; font-size: 1.3vh; font-weight: 700; }
+.rhum { font-size: 1.9vh; font-weight: 700; color: #aab1bf; }
 .wx { -webkit-flex: 1; flex: 1; min-width: 0; padding: 1.2vh 1vw; border-left: 1px solid #222838; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; }
 .wx:first-child { border-left: 0; }
 .wx .k { font-size: 1.6vh; font-weight: 700; color: #7d8596; }
@@ -130,9 +131,11 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
 .ny .box { box-shadow: inset 0 0 0 1px rgba(190, 205, 225, .10); }
 .ny .card { border: 1px solid rgba(190, 205, 225, .10); border-top-width: .5vh; } /* the platform color on top is set inline and stays */
 .ny .bigc { box-shadow: inset 0 .6vh #263247, inset 0 0 0 1px rgba(190, 205, 225, .10); }
-.ny .wx .k, .ny .room .k, .ny .bk, .ny .rp, .ny .bar em, .ny .empty { color: #8d9bb1; }
-.ny .sub, .ny .wx .s, .ny .hmw .hm { color: #b6c2d2; }
-.ny .wx, .ny .room, .ny .bcol + .bcol { border-left-color: rgba(190, 205, 225, .10); }
+.ny .wx .k, .ny .rr.head, .ny .bk, .ny .rplace, .ny .bar em, .ny .empty { color: #8d9bb1; }
+.ny .sub, .ny .wx .s, .ny .rhum { color: #b6c2d2; }
+.ny .wx, .ny .bcol + .bcol { border-left-color: rgba(190, 205, 225, .10); }
+.ny .rr { border-top-color: rgba(190, 205, 225, .08); }
+.ny #wxOut { border-bottom-color: rgba(190, 205, 225, .10); }
 .ny .br { border-top-color: rgba(190, 205, 225, .08); }
 .ny #dots i { background: #3b4860; }
 .ny #dots i.on { background: #facc15; }
@@ -143,16 +146,15 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
 <div id="stars"></div>
 <div id="bar"><span><b id="brand" title="ดึงข้อมูลใหม่">TREND F<span class="one">1</span>RST</b> &nbsp;<span id="now" title="แสดงการ์ด Top">เทรนด์ตอนนี้</span></span><span id="ny"></span><span><i id="spin"></i><span id="updated"></span> &nbsp; <b id="clock"></b></span></div>
 <div id="side">
-  <div id="yt" class="slot"><div class="box" id="ytBox"></div></div>
+  <div id="yt" class="slot"><div class="box"><div id="ytBox"></div><div id="slLayer"><div id="slide"></div><div id="dots"></div></div></div></div>
   <div id="wx" class="slot"><div class="box" id="wxBox">
-    <div class="page" id="wxOut">
+    <div id="wxOut">
       <div class="wx"><div class="k">อุณหภูมิภายนอก</div><div class="v" id="wxTemp">–</div><div class="s" id="wxSky"></div></div>
       <div class="wx rain"><div class="k" id="wxRainK">โอกาสฝนตก</div><div class="bars" id="wxBars"></div></div>
       <div class="wx"><div class="k">ฝุ่น PM2.5 ภายนอก</div><div class="v" id="wxPm">–</div><div class="s" id="wxPmS"></div></div>
     </div>
-    <div class="page" id="wxRoom" style="display:none"></div>
+    <div id="rooms"></div>
   </div></div>
-  <div id="sl" class="slot"><div class="box"><div id="slide"></div><div id="dots"></div><div class="empty" id="slEmpty">อัปโหลดรูป 16:9 ไว้ในโฟลเดอร์ slides/ บน GitHub</div></div></div>
 </div>
 <div id="grid"></div>
 <div id="big"></div>
@@ -187,7 +189,7 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
   var grid = document.getElementById('grid'), cells = [], order = [], items = [], updated = '', next = 0, turn = 0, i;
   var cfg = null, siteRaw = '', dataRaw = '', resetting = false;
   var tops = null, ticks = 0, bigAt = 0, bigOn = false, bigTimer, bigSeq = 0, BIG_EVERY = q.every || 12, BIG_MS = 30000;
-  var ytSrc = null, slides = [], slideAt = 0, slideMs = 10000, shown = '', wxPages = [null], wxAt = 0;
+  var ytSrc = null, noticeOn = false, slides = [], slideMs = 10000, videoMs = 60000, shown = '';
   grid.style.fontSize = Math.min(5 / ROWS, 5 / COLS) + 'vh';
   for (i = 0; i < ROWS * COLS; i++) {
     var c = document.createElement('div');
@@ -271,6 +273,7 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
     var notice = '', list = cfg.notices || [];
     for (var k = 0; k < list.length && !notice; k++) if (!list[k].until || new Date() < new Date(list[k].until)) notice = list[k].src;
     var top = notice || cfg.youtube || '';
+    noticeOn = !!notice;
     if (top === ytSrc) return; // redraw only on change, so the player isn't restarted every time
     ytSrc = top;
     $('ytBox').innerHTML = notice ? '<div class="notice" style="background-image:url(&quot;' + esc(notice) + '&quot;)"></div>'
@@ -288,13 +291,13 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
     showTop();
     slides = s.slides || [];
     slideMs = (s.slideSeconds || 10) * 1000;
-    $('slEmpty').style.display = slides.length ? 'none' : '';
+    videoMs = (s.videoSeconds || 60) * 1000;
+    if (slides[0]) new Image().src = slides[0]; // loaded before its turn comes
     var n = slides.length > 1 ? slides.length : 0, dots = '';
     if ($('dots').childNodes.length !== n) {
       for (var k = 0; k < n; k++) dots += '<i></i>';
       $('dots').innerHTML = dots;
     }
-    if (!slides.length) { $('slide').style.backgroundImage = 'none'; shown = ''; }
   }
 
   // Live part: weather, outdoor PM2.5 and office rooms (from the Apps Script API, with the trends).
@@ -317,64 +320,40 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
       $('wxPm').style.color = a.color;
       $('wxPmS').textContent = a.label + ' · ' + a.station + ' ' + a.time;
     }
-    // Weather pages: null = outdoor, otherwise a pair of office rooms (an odd last room pairs with the first).
-    // Outdoor comes back after every 2 room pages.
-    var rooms = d.office || [];
-    wxPages = [null];
-    for (var r = 0; r < rooms.length; r += 2) {
-      if (r && r % 4 === 0) wxPages.push(null);
-      wxPages.push([rooms[r], rooms[r + 1] || (rooms.length > 2 ? rooms[0] : null)]);
+    // Every office room in one table under the outdoor strip.
+    var rooms = d.office || [], html = '<div class="rr head"><div class="c1">ในออฟฟิศ</div><div class="c2">PM2.5</div>' +
+      '<div class="c3">อุณหภูมิ</div><div class="c4">ความชื้น</div></div>';
+    for (var r = 0; r < rooms.length; r++) {
+      var rm = rooms[r], color = esc(rm.color);
+      html += '<div class="rr"><div class="c1"><div class="rname">' + esc(rm.room) + '</div><div class="rplace">' + esc(rm.place) + '</div></div>' +
+        '<div class="c2"><span class="rpm" style="color:' + color + '">' + (+rm.pm25) + '</span><span class="rband" style="color:' + color + '">' +
+        esc(rm.label) + '</span></div><div class="c3 rtemp">' + (+rm.temp) + '°</div><div class="c4 rhum">' + (+rm.humidity) + '%</div></div>';
     }
+    $('rooms').innerHTML = rooms.length ? html : '';
   }
 
-  var ROOM = '<div class="room"><div class="rh"><div class="rt"><div class="rn"></div><div class="rp"></div></div>' +
-    '<div class="hmw"><div class="k">ความชื้น</div><div class="hm"></div></div></div><div class="rm">' +
-    '<div><div class="k">PM2.5</div><div class="v"><span class="pm"></span><small class="band"></small></div></div>' +
-    '<div><div class="k">อุณหภูมิ</div><div class="v tp"></div></div></div></div>';
-  $('wxRoom').innerHTML = ROOM + ROOM;
-
-  function fillRoom(el, r) {
-    el.style.display = r ? '' : 'none';
-    if (!r) return;
-    el.querySelector('.rn').textContent = r.room;
-    el.querySelector('.rp').textContent = r.place;
-    el.querySelector('.pm').textContent = r.pm25;
-    el.querySelector('.pm').style.color = r.color;
-    el.querySelector('.band').textContent = r.label;
-    el.querySelector('.band').style.color = r.color;
-    el.querySelector('.tp').textContent = r.temp + '°';
-    el.querySelector('.hm').textContent = r.humidity + '%';
+  // Top box: the video (or urgent notice) plays for videoMs, then the slides take over one by one (slideMs each)
+  // and the video comes back. An urgent notice is never covered.
+  function slideTurn() {
+    if (!slides.length || noticeOn) { setTimeout(slideTurn, videoMs); return; }
+    var i = 0;
+    $('slLayer').className = 'on';
+    (function step() {
+      if (i === slides.length) { $('slLayer').className = ''; setTimeout(slideTurn, videoMs); return; }
+      showSlide(i++);
+      setTimeout(step, slideMs);
+    })();
   }
 
-  function nextWx() {
-    if (wxPages.length > 1) {
-      var pg = wxPages[wxAt++ % wxPages.length], box = $('wxBox');
-      box.className = 'box out';
-      setTimeout(function () {
-        $('wxOut').style.display = pg ? 'none' : '';
-        $('wxRoom').style.display = pg ? '' : 'none';
-        for (var k = 0, el = $('wxRoom').childNodes; pg && k < 2; k++) fillRoom(el[k], pg[k]);
-        box.className = 'box';
-      }, 600);
-    }
-    setTimeout(nextWx, 8000);
-  }
-
-  function nextSlide() {
-    if (slides.length) {
-      var at = slideAt++ % slides.length, src = slides[at], el = $('slide');
-      if (src !== shown) { // a single slide stays put instead of blinking
-        shown = src;
-        el.className = 'out';
-        setTimeout(function () {
-          el.style.backgroundImage = 'url("' + src + '")';
-          el.className = '';
-          for (var d = $('dots').childNodes, k = 0; k < d.length; k++) d[k].className = k === at ? 'on' : '';
-        }, 800);
-        new Image().src = slides[slideAt % slides.length]; // preload the next one
-      }
-    }
-    setTimeout(nextSlide, slideMs);
+  function showSlide(at) {
+    var src = slides[at], el = $('slide');
+    for (var d = $('dots').childNodes, k = 0; k < d.length; k++) d[k].className = k === at ? 'on' : '';
+    if (slides[at + 1]) new Image().src = slides[at + 1]; // preload the next one
+    if (src === shown) return;
+    shown = src;
+    if (!at) { el.style.backgroundImage = 'url("' + src + '")'; return; } // the first one fades in with the layer
+    el.className = 'out';
+    setTimeout(function () { el.style.backgroundImage = 'url("' + src + '")'; el.className = ''; }, 800);
   }
 
   // Big Top cards, in turn: [platform, heading, lists of [heading, list in tops, region], one column?].
@@ -456,7 +435,6 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
     outside(d);
     if (first) {
       refill(0);
-      nextWx();
       // Titles measured before the web font arrived were sized for the fallback font: measure again once it is in.
       if (document.fonts) document.fonts.ready.then(function () {
         for (var k = 0; k < cells.length; k++) fill(cells[k], cells[k].it);
@@ -478,7 +456,7 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
       siteRaw = text;
       cfg = s;
       site(s);
-      if (first) { nextSlide(); loadData(); }
+      if (first) { setTimeout(slideTurn, videoMs); loadData(); }
     });
   }
 

@@ -45,6 +45,7 @@ if (process.argv[2] === '--check') {
     notices,
     slides,
     slideSeconds: config.slideSeconds || 10,
+    videoSeconds: config.videoSeconds || 60, // video stretch between rounds of slides in the top box
     api: config.api,
     apiMinutes: config.apiMinutes || 180,
     location: config.location,

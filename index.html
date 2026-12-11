@@ -58,13 +58,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 .rr.head { -webkit-flex: 0 0 auto; flex: 0 0 auto; padding-bottom: .4vh; border-top: 0; font-size: 1.4vh; font-weight: 700; color: #7d8596; }
 .c1 { -webkit-flex: 1.7; flex: 1.7; min-width: 0; }
 .c2 { -webkit-flex: 1.3; flex: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.c3 { -webkit-flex: 1.7; flex: 1.7; white-space: nowrap; }
+.c3 { -webkit-flex: 1; flex: 1; white-space: nowrap; }
 .rname { font-size: 2vh; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rplace { font-size: 1.35vh; line-height: 1.35; color: #7d8596; }
 /* PM2.5 and temperature carry the table; humidity is secondary. */
 .rpm, .rtemp { font-size: 3vh; font-weight: 700; line-height: 1.2; }
 .rband { margin-left: .4vw; font-size: 1.3vh; font-weight: 700; }
-.rhum { margin-left: .8vw; font-size: 1.9vh; font-weight: 700; color: #aab1bf; }
+.rhum { font-size: 1.7vh; font-weight: 700; line-height: 1.3; color: #aab1bf; }
 .wx { -webkit-flex: 1; flex: 1; min-width: 0; padding: 1.2vh 1vw; border-left: 1px solid #222838; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; }
 .wx:first-child { border-left: 0; }
 .wx .k { font-size: 1.6vh; font-weight: 700; color: #7d8596; }
@@ -321,12 +321,12 @@ body.ny { color: #eef2f7; background-color: #0a0f1a; background-image: radial-gr
     }
     // Every office room in one table under the outdoor strip.
     var rooms = d.office || [], html = '<div class="rr head"><div class="c1">ในออฟฟิศ</div><div class="c2">PM2.5</div>' +
-      '<div class="c3">อุณหภูมิ · ความชื้น</div></div>';
+      '<div class="c3">อุณหภูมิ</div></div>';
     for (var r = 0; r < rooms.length; r++) {
       var rm = rooms[r], color = esc(rm.color);
       html += '<div class="rr"><div class="c1"><div class="rname">' + esc(rm.room) + '</div><div class="rplace">' + esc(rm.place) + '</div></div>' +
         '<div class="c2"><span class="rpm" style="color:' + color + '">' + (+rm.pm25) + '</span><span class="rband" style="color:' + color + '">' +
-        esc(rm.label) + '</span></div><div class="c3"><span class="rtemp">' + (+rm.temp) + '°</span><span class="rhum">' + (+rm.humidity) + '%</span></div></div>';
+        esc(rm.label) + '</span></div><div class="c3"><div class="rtemp">' + (+rm.temp) + '°</div><div class="rhum">ความชื้น ' + (+rm.humidity) + '%</div></div></div>';
     }
     $('rooms').innerHTML = rooms.length ? html : '';
   }
